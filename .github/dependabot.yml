@@ -1,0 +1,10 @@
+# Keeps the GitHub Actions used in .github/workflows up to date, so they
+# don't fall behind like the Node 20 deprecation warning showed.
+# npm packages are not included on purpose: Expo pins compatible versions,
+# so those are updated with `npx expo install --fix` instead.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
