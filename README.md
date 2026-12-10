@@ -65,6 +65,7 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [x] Milestone 2: CPR guide with compression metronome (visual pulse, click, vibration), keep-screen-awake
 - [x] Illustrations for the CPR steps
 - [ ] Animated illustrations
+- [ ] Test the metronome's click and vibration during a live call on speakerphone
 - [ ] Milestone 3: recovery position, choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [ ] Tests and continuous integration
