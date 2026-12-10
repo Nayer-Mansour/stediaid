@@ -97,3 +97,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 24. Choking and bleeding illustrations: one regenerated before use
 **Decision:** All four illustrations are used: direct pressure and an embedded object for bleeding, back blows and abdominal thrusts for choking. The first abdominal thrusts image was rejected and regenerated.
 **Why:** In the first abdominal thrusts image the fist sat around the waistband, at or below the belly button, and the arrow pointed straight inwards. The guidance is to place the fist between the belly button and the bottom of the chest and pull inwards *and upwards*. Fist position is the key safety detail of the technique, so a picture showing it too low could cause harm. The regenerated image places the fist above the belly button, with an arrow curving inwards and upwards.
+
+## 25. Test mode is the default; 999 only in an explicit release build
+**Decision:** The app is in test mode unless it is a non-development build with `EXPO_PUBLIC_RELEASE_BUILD` set to exactly `"true"`. Previously, test mode meant "development build" (`__DEV__`), so any other build dialled 999.
+**Why:** Shared previews, such as an EAS Update opened in Expo Go or a TestFlight build, are not development builds. Under the old rule, handing someone a demo copy and letting them tap the button would have called the real emergency services. Now forgetting a setting, or misspelling it, fails safe. Unit tests cover development builds, previews without the flag, several wrong spellings, and the one case that dials 999.

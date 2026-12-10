@@ -1,14 +1,20 @@
 /**
  * Decides which number the call button dials.
  *
- * SAFETY RULE: a development build must never dial a real emergency number.
- * - Release builds (__DEV__ is false) dial 999.
- * - Development builds (__DEV__ is true) dial EXPO_PUBLIC_TEST_DIAL_NUMBER,
- *   which you set in a .env.local file (see .env.example). If it is missing,
- *   or set to an emergency number by mistake, nothing is dialled.
+ * SAFETY RULE: the app is in TEST MODE unless it is explicitly built as the
+ * real release. Test mode never dials an emergency number.
+ * - Test mode dials EXPO_PUBLIC_TEST_DIAL_NUMBER, which you set in a
+ *   .env.local file (see .env.example). If it is missing, or set to an
+ *   emergency number by mistake, nothing is dialled.
+ * - Only a non-development build with EXPO_PUBLIC_RELEASE_BUILD=true dials 999.
  *
- * The decision itself is in resolveDialNumber, a plain function with no
- * global inputs, so it can be unit tested (see __tests__/emergency.test.ts).
+ * Why test mode is the default: shared previews (EAS Update, TestFlight) are
+ * not development builds, so "dial 999 unless in development" would make a
+ * demo copy call the real emergency services. Defaulting to test mode means
+ * forgetting a setting fails safe.
+ *
+ * The decisions are plain functions with no global inputs, so they can be
+ * unit tested (see __tests__/emergency.test.ts).
  */
 
 const REAL_EMERGENCY_NUMBER = '999';
@@ -16,8 +22,24 @@ const REAL_EMERGENCY_NUMBER = '999';
 /** Numbers that must never be dialled while testing (compared as digits only). */
 const BLOCKED_TEST_NUMBERS = new Set(['999', '112', '911']);
 
-/** True in development builds. Screens use it to show a "test mode" banner. */
-export const IS_TEST_MODE = __DEV__;
+/**
+ * True unless this is the real release: a non-development build with the
+ * release flag set to exactly "true". Anything else, including a missing or
+ * misspelt flag, means test mode.
+ */
+export function resolveIsTestMode(
+  isDevelopmentBuild: boolean,
+  releaseFlag: string | undefined,
+): boolean {
+  return isDevelopmentBuild || releaseFlag !== 'true';
+}
+
+/** Screens use this to show the "test mode" banner. */
+export const IS_TEST_MODE = resolveIsTestMode(
+  __DEV__,
+  // Written out in full so Expo can copy it into the app when bundling.
+  process.env.EXPO_PUBLIC_RELEASE_BUILD,
+);
 
 /** Keeps only digits and a leading "+", e.g. "07700 900123" -> "07700900123". */
 export function normalisePhoneNumber(phoneNumber: string): string {

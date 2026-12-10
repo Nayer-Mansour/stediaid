@@ -63,9 +63,14 @@ docs/
   decisions.md    Log of design decisions and the reasoning behind them
 ```
 
-## Safety in development
+## Safety: test mode by default
 
-Calling 999 without a genuine emergency ties up a line someone else may need. So the dialled number lives in one place (`src/config/emergency.ts`): release builds dial 999, development builds dial the number in `.env.local`, and emergency numbers are blocked in development. A yellow "TEST MODE" banner shows under the call button in development builds.
+Calling 999 without a genuine emergency ties up a line someone else may need. So the app is in **test mode unless it is explicitly built as the real release**:
+
+- In test mode, the call button dials the number in `.env.local` instead, and blocks emergency numbers (999, 112, 911, including disguised versions like `+999`). A yellow "TEST MODE" banner shows under the call button.
+- Only a non-development build with `EXPO_PUBLIC_RELEASE_BUILD=true` dials 999. Shared previews (EAS Update, TestFlight) stay in test mode, so a demo copy can never call the real emergency services.
+
+The rules live in `src/config/emergency.ts` and are covered by unit tests.
 
 ## Roadmap
 

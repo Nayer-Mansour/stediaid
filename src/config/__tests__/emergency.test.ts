@@ -1,4 +1,27 @@
-import { normalisePhoneNumber, resolveDialNumber } from '../emergency';
+import { normalisePhoneNumber, resolveDialNumber, resolveIsTestMode } from '../emergency';
+
+describe('resolveIsTestMode', () => {
+  it('is in test mode in development, even if the release flag is set', () => {
+    expect(resolveIsTestMode(true, undefined)).toBe(true);
+    expect(resolveIsTestMode(true, 'true')).toBe(true);
+  });
+
+  it('stays in test mode in a non-development build without the release flag', () => {
+    // e.g. an EAS Update preview or a TestFlight build shared with friends
+    expect(resolveIsTestMode(false, undefined)).toBe(true);
+  });
+
+  it.each(['', 'false', 'TRUE', 'yes', '1', ' true'])(
+    'treats a release flag of "%s" as test mode',
+    (flag) => {
+      expect(resolveIsTestMode(false, flag)).toBe(true);
+    },
+  );
+
+  it('only leaves test mode for a non-development build with the flag set to "true"', () => {
+    expect(resolveIsTestMode(false, 'true')).toBe(false);
+  });
+});
 
 describe('resolveDialNumber', () => {
   describe('in a release build', () => {
