@@ -61,3 +61,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 15. Unit tests for the safety-critical logic first
 **Decision:** The first automated tests cover the test-mode dial rules and the metronome timing, using Jest with Expo's `jest-expo` preset. The dial decision was moved into a plain function, `resolveDialNumber(isTestMode, configuredTestNumber)`, so it can be tested without depending on the build type or environment.
 **Why:** These are the two places where a bug could do real harm: dialling 999 during development, or a beat that slowly drifts off the guideline rate. Writing the tests found a real bug: a test number of `+999` was not blocked, because the leading `+` stopped it matching the blocked list. Blocked numbers are now compared on digits only.
+
+## 16. Continuous integration with GitHub Actions
+**Decision:** A GitHub Actions workflow runs the TypeScript check and the unit tests on every push to `main` and on every pull request.
+**Why:** Tests only help if they're run. Running them automatically means a change that breaks the dial rules or the timing is caught on GitHub even if nobody ran `npm test` locally, and the green tick on each commit shows the project is maintained.

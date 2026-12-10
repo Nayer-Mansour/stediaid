@@ -41,7 +41,7 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
 npm test
 ```
 
-Unit tests cover the two safety-critical pieces of logic: the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift). Tests live next to the code they test, in `__tests__` folders.
+Unit tests cover the two safety-critical pieces of logic: the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift). Tests live next to the code they test, in `__tests__` folders. GitHub Actions runs the type check and tests on every push (`.github/workflows/checks.yml`).
 
 ## Project structure
 
@@ -77,7 +77,7 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [ ] Milestone 3: recovery position, choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [x] Unit tests for the dial rules and metronome timing
-- [ ] Run the tests automatically on GitHub (continuous integration)
+- [x] Run the type check and tests automatically on GitHub (continuous integration)
 
 ## Image credits
 
