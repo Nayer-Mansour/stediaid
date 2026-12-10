@@ -24,7 +24,10 @@ export type DiagramId =
   | 'defibrillator'
   | 'handPosition'
   | 'lockedHands'
-  | 'pushDepth';
+  | 'pushDepth'
+  | 'recoveryArmOut'
+  | 'recoveryHandKnee'
+  | 'recoveryRoll';
 
 /** One numbered instruction in a guide. */
 export type GuideStep = {
@@ -37,7 +40,7 @@ export type GuideStep = {
 };
 
 /** Every guide in the app. Used in links between guides and in the URL. */
-export type GuideId = 'cpr' | 'choking' | 'recovery-position';
+export type GuideId = 'cpr' | 'choking' | 'bleeding' | 'recovery-position';
 
 /** An important warning shown at the top of a guide, optionally linking to another guide. */
 export type GuideAlert = {

@@ -74,14 +74,15 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [x] Illustrations for the CPR steps
 - [ ] Animated illustrations
 - [ ] Test the metronome's click and vibration during a live call on speakerphone
-- [ ] Milestone 3: recovery position and choking (text done, illustrations to come), bleeding
+- [x] Milestone 3: choking, severe bleeding and recovery position guides
+- [ ] Illustrations for choking, bleeding and the final recovery position step
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [x] Unit tests for the dial rules and metronome timing
 - [x] Run the type check and tests automatically on GitHub (continuous integration)
 
 ## Image credits
 
-- All CPR illustrations: generated with Google Gemini using the prompts in [docs/illustration-prompts.md](docs/illustration-prompts.md), then checked against Resuscitation Council UK guidance.
+- All illustrations: generated with Google Gemini using the prompts in [docs/illustration-prompts.md](docs/illustration-prompts.md), then checked against Resuscitation Council UK guidance.
 
 ## How this was built
 
@@ -94,4 +95,6 @@ All first-aid content is taken from UK guidance and cited in the app:
 - [Resuscitation Council UK: First aid guidelines (2025)](https://www.resus.org.uk/library/2025-resuscitation-guidelines/first-aid-guidelines)
 - [St John Ambulance: The recovery position](https://www.sja.org.uk/first-aid-advice/recovery-position/)
 - [St John Ambulance: Choking](https://www.sja.org.uk/first-aid-advice/choking/)
+- [St John Ambulance: Severe bleeding](https://www.sja.org.uk/first-aid-advice/severe-bleeding/)
+- [St John Ambulance: Life-threatening bleed](https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/)
 - [St John Ambulance: How to do CPR](https://www.sja.org.uk/first-aid-advice/cpr/)

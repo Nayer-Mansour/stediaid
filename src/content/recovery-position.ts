@@ -31,16 +31,19 @@ export const RECOVERY_POSITION_GUIDE: Guide = {
     },
     {
       instruction: 'Put the arm nearest you out at a right angle, elbow bent, palm up.',
+      diagram: 'recoveryArmOut',
     },
     {
       instruction: 'Bring their other arm across their chest. Hold the back of that hand against the cheek nearest you.',
     },
     {
       instruction: 'With your other hand, pull their far knee up so the foot is flat on the floor.',
+      diagram: 'recoveryHandKnee',
     },
     {
       instruction: 'Keep their hand on their cheek. Pull the far knee towards you to roll them onto their side.',
       detail: 'Bend their top leg so the hip and knee are at right angles.',
+      diagram: 'recoveryRoll',
     },
     {
       instruction: 'Tilt their head back and lift their chin to keep the airway open.',
@@ -64,5 +67,10 @@ export const RECOVERY_POSITION_GUIDE: Guide = {
       url: 'https://www.resus.org.uk/library/2025-resuscitation-guidelines/first-aid-guidelines',
     },
   ],
-  imageCredits: [],
+  imageCredits: [
+    {
+      usedFor: 'All illustrations',
+      origin: 'Generated with Google Gemini, then checked against St John Ambulance guidance.',
+    },
+  ],
 };

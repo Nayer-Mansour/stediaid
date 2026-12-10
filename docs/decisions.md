@@ -77,3 +77,11 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 19. Choking guide follows the guidelines' escalation
 **Decision:** The adult choking guide follows the Resuscitation Council UK 2025 order (cough, then up to 5 back blows, then up to 5 abdominal thrusts, then alternate), using St John Ambulance's technique for each. It warns not to start back blows while coughing still works, links to CPR if the person becomes unresponsive, says not to sweep fingers inside the mouth, and ends by saying the person still needs checking after abdominal thrusts.
 **Why:** Each of these comes straight from the guidelines. The two alerts capture the decisions that change what to do. The after-care step is there because abdominal thrusts can cause injuries that aren't obvious, which a relieved bystander might not think about once the choking stops.
+
+## 20. Severe bleeding: pressure first, tourniquets via the call handler
+**Decision:** The bleeding guide centres on firm, direct pressure with any clean material, from Resuscitation Council UK 2025, with St John Ambulance's details on gloves, objects in the wound and securing the dressing. Tourniquets appear only as something the call handler may guide the user through, with the key safety facts (5 to 7 cm above the wound, not over a joint, note the time, never loosen) but no step-by-step technique.
+**Why:** Direct pressure controls most bleeding and needs no equipment or training. RCUK's 2025 first aid guidelines say to use only equipment you've been trained to use, so the app leaves tourniquet technique to the call handler, who can judge whether one is needed. An alert at the top covers the signs of life-threatening bleeding (blood pumping out or soaking through), so the user tells the call handler straight away.
+
+## 21. Recovery position illustrations: three of four accepted
+**Decision:** Three Gemini illustrations (near arm out, hand to cheek with knee up, rolling towards you) are used. The fourth, the final position, was rejected and that step stays text-only until it's regenerated.
+**Why:** In the final-position image the face pointed down towards the floor and the whole head was coloured red. That shows the opposite of an open airway, and red on the head could look like an injury. The first three match the St John Ambulance steps.

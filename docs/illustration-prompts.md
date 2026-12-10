@@ -165,3 +165,32 @@ Checklist:
 - [ ] The arrow points **inwards and upwards**.
 
 Save as `choking-back-blows.png` and `choking-abdominal-thrusts.png` in `assets/images/choking/`.
+
+---
+
+# Severe bleeding illustrations
+
+Same style prompt as above. **Don't show blood**: the app is used under stress, and a clean diagram of the technique is clearer and less distressing.
+
+## Image 12: direct pressure
+
+```
+Image 12, same style: Close-up of a person's forearm resting on the floor, with a folded cloth pad placed over a wound on the forearm. A rescuer's two hands, one on top of the other, press firmly down on the pad. Do not show any blood or the wound itself. Highlight the pressing hands in red, with three short red lines showing downward pressure.
+```
+
+Checklist:
+- [ ] Hands press **directly on** the pad over the wound.
+- [ ] **No blood** shown.
+
+## Image 13: object in the wound
+
+```
+Image 13, same style: Close-up of a forearm with a small object (like a piece of glass) sticking out of it. A rescuer's fingers press down on either side of the object, pushing the edges of the skin together, without touching the object itself. Do not show blood. Highlight the rescuer's fingers in red.
+```
+
+Checklist:
+- [ ] The object is **left in place**.
+- [ ] Pressure is on **either side**, not on the object.
+- [ ] **No blood** shown.
+
+Save as `bleeding-pressure.png` and `bleeding-object.png` in `assets/images/bleeding/`.

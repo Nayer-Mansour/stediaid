@@ -15,4 +15,7 @@ export const DIAGRAMS: Record<DiagramId, ComponentType> = {
   armsStraight: createImageDiagram(require('@/assets/images/cpr/body-position.jpg')),
   pushDepth: createImageDiagram(require('@/assets/images/cpr/push-release.jpg')),
   defibrillator: createImageDiagram(require('@/assets/images/cpr/defibrillator.jpg')),
+  recoveryArmOut: createImageDiagram(require('@/assets/images/recovery/recovery-arm-out.jpg')),
+  recoveryHandKnee: createImageDiagram(require('@/assets/images/recovery/recovery-hand-knee.jpg')),
+  recoveryRoll: createImageDiagram(require('@/assets/images/recovery/recovery-roll.jpg')),
 };
