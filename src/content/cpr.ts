@@ -1,4 +1,4 @@
-import type { GuideStep, ImageCredit, Source } from '@/content/types';
+import type { Guide, GuideStep, ImageCredit, Source } from '@/content/types';
 
 /**
  * Hands-only CPR for adults.
@@ -17,11 +17,7 @@ import type { GuideStep, ImageCredit, Source } from '@/content/types';
 /** Resuscitation Council UK: 100 to 120 compressions a minute. We use the middle. */
 export const COMPRESSIONS_PER_MINUTE = 110;
 
-/** Shown above the beat, because it applies to every step. */
-export const CPR_CALL_REMINDER =
-  'Put your phone on speaker. Follow the call handler first: their instructions come before this guide.';
-
-export const CPR_STEPS: GuideStep[] = [
+const CPR_STEPS: GuideStep[] = [
   {
     instruction: 'Heel of one hand on the lower half of the breastbone.',
     diagram: 'handPosition',
@@ -54,7 +50,7 @@ export const CPR_STEPS: GuideStep[] = [
   },
 ];
 
-export const CPR_SOURCES: Source[] = [
+const CPR_SOURCES: Source[] = [
   {
     title: 'Resuscitation Council UK: Adult basic life support guidelines (2025)',
     url: 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines',
@@ -65,9 +61,20 @@ export const CPR_SOURCES: Source[] = [
   },
 ];
 
-export const CPR_IMAGE_CREDITS: ImageCredit[] = [
+const CPR_IMAGE_CREDITS: ImageCredit[] = [
   {
     usedFor: 'All illustrations',
     origin: 'Generated with Google Gemini, then checked against Resuscitation Council UK guidance.',
   },
 ];
+
+export const CPR_GUIDE: Guide = {
+  id: 'cpr',
+  title: 'CPR',
+  homeHint: 'Unresponsive and not breathing normally',
+  alerts: [],
+  compressionsPerMinute: COMPRESSIONS_PER_MINUTE,
+  steps: CPR_STEPS,
+  sources: CPR_SOURCES,
+  imageCredits: CPR_IMAGE_CREDITS,
+};

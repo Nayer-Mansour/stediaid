@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CallButton } from '@/components/call-button';
 import { Colors, FontSize, MinTouchTarget, Spacing } from '@/constants/theme';
+import { GUIDES } from '@/content/guides';
 
 /**
  * Home screen. Priorities, top to bottom:
@@ -25,17 +26,22 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>While you're on the call</Text>
 
-          <Pressable
-            onPress={() => router.push('/guides/cpr')}
-            accessibilityRole="button"
-            accessibilityLabel="Open the CPR guide"
-            style={({ pressed }) => [styles.guideRow, pressed && styles.guideRowPressed]}>
-            <View style={styles.guideText}>
-              <Text style={styles.guideTitle}>CPR</Text>
-              <Text style={styles.guideHint}>Unresponsive and not breathing normally</Text>
-            </View>
-            <Text style={styles.chevron}>›</Text>
-          </Pressable>
+          {GUIDES.map((guide) => (
+            <Pressable
+              key={guide.id}
+              onPress={() =>
+                router.push({ pathname: '/guides/[guideId]', params: { guideId: guide.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`Open the ${guide.title} guide`}
+              style={({ pressed }) => [styles.guideRow, pressed && styles.guideRowPressed]}>
+              <View style={styles.guideText}>
+                <Text style={styles.guideTitle}>{guide.title}</Text>
+                <Text style={styles.guideHint}>{guide.homeHint}</Text>
+              </View>
+              <Text style={styles.chevron}>›</Text>
+            </Pressable>
+          ))}
         </View>
 
         <Text style={styles.disclaimer}>

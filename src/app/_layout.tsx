@@ -13,7 +13,8 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack screenOptions={{ contentStyle: { backgroundColor: Colors.background } }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="guides/cpr" options={{ title: 'CPR' }} />
+        {/* Each guide sets its own title from its content. */}
+        <Stack.Screen name="guides/[guideId]" />
       </Stack>
     </>
   );

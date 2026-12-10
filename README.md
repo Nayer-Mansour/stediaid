@@ -41,7 +41,7 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
 npm test
 ```
 
-Unit tests cover the two safety-critical pieces of logic: the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift). Tests live next to the code they test, in `__tests__` folders. GitHub Actions runs the type check and tests on every push (`.github/workflows/checks.yml`).
+Unit tests cover the two safety-critical pieces of logic, the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift), plus checks that every guide has sources and only links to guides that exist. Tests live next to the code they test, in `__tests__` folders. GitHub Actions runs the type check and tests on every push (`.github/workflows/checks.yml`).
 
 ## Project structure
 
@@ -50,11 +50,11 @@ src/
   app/            Screens. Each file is a route (Expo Router).
     _layout.tsx   Stack navigator wrapping every screen
     index.tsx     Home screen
-    guides/       First-aid guide screens
+    guides/       One screen, [guideId].tsx, that shows any guide
   components/     Reusable UI pieces (e.g. the call button, diagrams)
   config/         App configuration (which number to dial)
   constants/      Design tokens: colours, spacing, text sizes
-  content/        First-aid guide text and sources, kept separate from UI
+  content/        First-aid guides as data (steps, warnings, sources), kept separate from UI
   hooks/          Reusable React logic (e.g. the metronome)
   lib/            Logic that isn't UI (e.g. starting a call, metronome timing)
 assets/images/    Images bundled into the app (resized)
@@ -74,7 +74,7 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [x] Illustrations for the CPR steps
 - [ ] Animated illustrations
 - [ ] Test the metronome's click and vibration during a live call on speakerphone
-- [ ] Milestone 3: recovery position, choking and bleeding guides
+- [ ] Milestone 3: recovery position (text done, illustrations to come), choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [x] Unit tests for the dial rules and metronome timing
 - [x] Run the type check and tests automatically on GitHub (continuous integration)
@@ -91,4 +91,6 @@ StediAid is built with AI assistance (Claude). I decide the features, design and
 
 All first-aid content is taken from UK guidance and cited in the app:
 - [Resuscitation Council UK: Adult basic life support guidelines (2025)](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines)
+- [Resuscitation Council UK: First aid guidelines (2025)](https://www.resus.org.uk/library/2025-resuscitation-guidelines/first-aid-guidelines)
+- [St John Ambulance: The recovery position](https://www.sja.org.uk/first-aid-advice/recovery-position/)
 - [St John Ambulance: How to do CPR](https://www.sja.org.uk/first-aid-advice/cpr/)

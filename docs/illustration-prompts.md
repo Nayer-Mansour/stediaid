@@ -86,3 +86,53 @@ Checklist:
 - If an image is wrong, reply in the same chat with the specific fix, e.g. "Same image, but move the hands up to the centre of the chest" or "Make the elbows completely straight". Don't start over.
 - If the style drifts, reply: "Redo this in exactly the same style as image 1."
 - Download each image at full size and save it to `assets/images/cpr/` as `hand-position.png`, `locked-hands.png`, `body-position.png`, `push-release.png` and `defibrillator.png`.
+
+---
+
+# Recovery position illustrations
+
+Use the same Gemini chat as the CPR set if you still have it, or send the style prompt above first. All four show the same adult lying on the floor, viewed from directly above, with the rescuer kneeling on the person's right-hand side (the bottom of the image).
+
+## Image 6: near arm out
+
+```
+Image 6, same style: View from directly above. An adult lies flat on their back on the floor with legs straight. A rescuer kneels beside them at the bottom of the image (show only the rescuer's knees and hands). The person's arm nearest the rescuer is placed out to the side at a right angle to the body, elbow bent upwards, palm facing up. Highlight that arm in red.
+```
+
+Checklist:
+- [ ] The person is flat on their back, legs straight.
+- [ ] The arm **nearest the rescuer** is out at a **right angle**, elbow bent, **palm up**.
+
+## Image 7: hand to cheek and knee up
+
+```
+Image 7, same style, same view and same person: The near arm stays out at a right angle, palm up. The person's far arm is brought across their chest, with the back of that hand held against the cheek nearest the rescuer by the rescuer's hand. The rescuer's other hand pulls the person's far knee up so that foot is flat on the floor. Highlight the far arm and the raised far knee in red.
+```
+
+Checklist:
+- [ ] The **back** of the far hand is against the **near** cheek.
+- [ ] The **far** knee is raised, with the foot flat on the floor.
+- [ ] The near arm is still out at a right angle.
+
+## Image 8: roll towards you
+
+```
+Image 8, same style, same view: The rescuer pulls on the person's raised far knee to roll them towards the rescuer onto their side, while the person's hand stays against their cheek. Show a curved red arrow showing the direction of the roll, towards the rescuer.
+```
+
+Checklist:
+- [ ] The person rolls **towards** the rescuer (not away).
+- [ ] The hand stays against the cheek during the roll.
+
+## Image 9: final position
+
+```
+Image 9, same style, side view: The person now lies on their side in the recovery position, facing the viewer. Their head is tilted back slightly with the chin lifted, resting on the back of their hand. Their top leg is bent so the hip and knee are both at right angles, stopping them rolling onto their front. The lower arm is out in front of them. Highlight the tilted-back head and the bent top leg in red.
+```
+
+Checklist:
+- [ ] On their side, head **tilted back**, chin lifted (open airway).
+- [ ] Top leg bent with **hip and knee at right angles**.
+- [ ] Face is not pressed into the floor.
+
+Save as `recovery-arm-out.png`, `recovery-hand-knee.png`, `recovery-roll.png` and `recovery-final.png` in `assets/images/recovery/` (any format is fine).

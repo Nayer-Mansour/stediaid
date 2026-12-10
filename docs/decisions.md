@@ -65,3 +65,11 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 16. Continuous integration with GitHub Actions
 **Decision:** A GitHub Actions workflow runs the TypeScript check and the unit tests on every push to `main` and on every pull request.
 **Why:** Tests only help if they're run. Running them automatically means a change that breaks the dial rules or the timing is caught on GitHub even if nobody ran `npm test` locally, and the green tick on each commit shows the project is maintained.
+
+## 17. One guide screen, with guides as data
+**Decision:** Each guide is a data object (`Guide` in `src/content/types.ts`) listing its title, warnings, steps, sources and image credits, and whether it needs the metronome. A single screen, `src/app/guides/[guideId].tsx`, shows any guide, and the home screen lists guides from `src/content/guides.ts`.
+**Why:** With a second guide on the way, copying the CPR screen would have meant two screens to keep in sync. Now adding a guide means writing one content file and adding it to the list, with no new UI code. Tests check that every guide has sources and that links between guides point to guides that exist.
+
+## 18. Recovery position guide leads with when *not* to use it
+**Decision:** The recovery position guide opens with two warnings: use CPR instead if the person isn't breathing normally (with a button straight to the CPR guide), and don't move someone who may be injured unless the call handler says to. The steps follow St John Ambulance, and the warnings follow Resuscitation Council UK's 2025 first aid guidelines.
+**Why:** The biggest risk with this guide is using it on the wrong person. Someone gasping rather than breathing normally needs CPR, and the 2025 guidelines say not to move a person into the recovery position after trauma. Putting these first, in red, makes them hard to miss.
