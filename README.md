@@ -35,6 +35,16 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
    npx expo start
    ```
 
+## Sharing a preview
+
+To open the app on your phone without running the dev server, publish an update with [EAS Update](https://docs.expo.dev/eas-update/introduction/):
+
+```bash
+npx eas-cli@latest update --branch preview --environment preview --message "Describe the change"
+```
+
+Then open the update on expo.dev, select **Preview**, and scan the QR code with a phone signed into the project's Expo account in Expo Go. Previews stay in test mode: they don't include `.env.local`, so the call button dials nothing.
+
 ## Running tests
 
 ```bash
