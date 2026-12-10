@@ -75,7 +75,7 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [ ] Animated illustrations
 - [ ] Test the metronome's click and vibration during a live call on speakerphone
 - [x] Milestone 3: choking, severe bleeding and recovery position guides
-- [ ] Illustrations for choking, bleeding and the final recovery position step
+- [ ] Illustrations for choking and bleeding
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [x] Unit tests for the dial rules and metronome timing
 - [x] Run the type check and tests automatically on GitHub (continuous integration)

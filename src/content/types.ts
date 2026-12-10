@@ -27,7 +27,8 @@ export type DiagramId =
   | 'pushDepth'
   | 'recoveryArmOut'
   | 'recoveryHandKnee'
-  | 'recoveryRoll';
+  | 'recoveryRoll'
+  | 'recoveryFinal';
 
 /** One numbered instruction in a guide. */
 export type GuideStep = {

@@ -18,4 +18,5 @@ export const DIAGRAMS: Record<DiagramId, ComponentType> = {
   recoveryArmOut: createImageDiagram(require('@/assets/images/recovery/recovery-arm-out.jpg')),
   recoveryHandKnee: createImageDiagram(require('@/assets/images/recovery/recovery-hand-knee.jpg')),
   recoveryRoll: createImageDiagram(require('@/assets/images/recovery/recovery-roll.jpg')),
+  recoveryFinal: createImageDiagram(require('@/assets/images/recovery/recovery-final.jpg')),
 };

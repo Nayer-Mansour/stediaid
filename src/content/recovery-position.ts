@@ -48,6 +48,7 @@ export const RECOVERY_POSITION_GUIDE: Guide = {
     {
       instruction: 'Tilt their head back and lift their chin to keep the airway open.',
       detail: 'Adjust the hand under their cheek if needed.',
+      diagram: 'recoveryFinal',
     },
     {
       instruction: 'Keep checking their breathing until help arrives.',
