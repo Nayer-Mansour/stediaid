@@ -57,3 +57,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 14. Gemini illustration for locked hands too
 **Decision:** The locked-hands step now uses the Gemini illustration as well, replacing the OpenStax crop (decision 12), so all CPR illustrations share one style.
 **Why:** On review, the Gemini image was judged clear enough: the heel of the lower hand is on the chest with the other hand on top. One consistent style is easier to read than a mix of line drawings and flat illustrations. The OpenStax image and its credit were removed, since it is no longer used.
+
+## 15. Unit tests for the safety-critical logic first
+**Decision:** The first automated tests cover the test-mode dial rules and the metronome timing, using Jest with Expo's `jest-expo` preset. The dial decision was moved into a plain function, `resolveDialNumber(isTestMode, configuredTestNumber)`, so it can be tested without depending on the build type or environment.
+**Why:** These are the two places where a bug could do real harm: dialling 999 during development, or a beat that slowly drifts off the guideline rate. Writing the tests found a real bug: a test number of `+999` was not blocked, because the leading `+` stopped it matching the blocked list. Blocked numbers are now compared on digits only.

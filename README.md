@@ -35,6 +35,14 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
    npx expo start
    ```
 
+## Running tests
+
+```bash
+npm test
+```
+
+Unit tests cover the two safety-critical pieces of logic: the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift). Tests live next to the code they test, in `__tests__` folders.
+
 ## Project structure
 
 ```
@@ -68,7 +76,8 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [ ] Test the metronome's click and vibration during a live call on speakerphone
 - [ ] Milestone 3: recovery position, choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
-- [ ] Tests and continuous integration
+- [x] Unit tests for the dial rules and metronome timing
+- [ ] Run the tests automatically on GitHub (continuous integration)
 
 ## Image credits
 
