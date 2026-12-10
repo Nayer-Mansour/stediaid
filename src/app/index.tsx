@@ -30,7 +30,7 @@ export default function HomeScreen() {
               accessibilityRole="button"
               style={({ pressed }) => [styles.guideRow, pressed && styles.guideRowPressed]}>
               <Text style={styles.guideTitle}>CPR</Text>
-              <Text style={styles.guideHint}>Not breathing normally</Text>
+              <Text style={styles.guideHint}>Unresponsive and not breathing normally</Text>
             </Pressable>
           </Link>
         </View>

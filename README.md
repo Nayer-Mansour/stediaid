@@ -46,7 +46,9 @@ src/
   components/     Reusable UI pieces (e.g. the call button)
   config/         App configuration (which number to dial)
   constants/      Design tokens: colours, spacing, text sizes
-  lib/            Logic that isn't UI (e.g. starting a call)
+  content/        First-aid guide text and sources, kept separate from UI
+  hooks/          Reusable React logic (e.g. the metronome)
+  lib/            Logic that isn't UI (e.g. starting a call, metronome timing)
 docs/
   decisions.md    Log of design decisions and the reasoning behind them
 ```
@@ -58,7 +60,8 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 ## Roadmap
 
 - [x] Milestone 1: home screen, call button with safe test mode, placeholder CPR screen
-- [ ] Milestone 2: CPR guide with animation and compression metronome, keep-screen-awake
+- [x] Milestone 2: CPR guide with compression metronome (visual pulse, click, vibration), keep-screen-awake
+- [ ] Illustrations or animations of hand position for the CPR guide
 - [ ] Milestone 3: recovery position, choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [ ] Tests and continuous integration
@@ -69,6 +72,6 @@ StediAid is built with AI assistance (Claude). I decide the features, design and
 
 ## Sources
 
-First-aid content will be taken from:
-- [Resuscitation Council UK](https://www.resus.org.uk/)
-- [NHS: first aid](https://www.nhs.uk/conditions/first-aid/)
+All first-aid content is taken from UK guidance and cited in the app:
+- [Resuscitation Council UK: Adult basic life support guidelines (2025)](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines)
+- [St John Ambulance: How to do CPR](https://www.sja.org.uk/first-aid-advice/cpr/)

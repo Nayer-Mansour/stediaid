@@ -25,3 +25,19 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 6. Guides follow the call handler instead of diagnosing
 **Decision:** The user picks the guide that matches what the call handler says, such as "CPR". The app doesn't ask questions to work out what's wrong.
 **Why:** Diagnosis is the call handler's job. If the app diagnosed, it could contradict them and would be much harder to make clinically safe.
+
+## 7. Hands-only CPR, based on Resuscitation Council UK 2025
+**Decision:** The CPR guide shows hands-only CPR, with every step taken from the Resuscitation Council UK 2025 adult guidelines and St John Ambulance, and sources listed in the app.
+**Why:** The 2025 guidelines say call handlers should assume the caller doesn't know CPR and give compression-only instructions, moving to 30:2 only if the caller says they can give rescue breaths. Matching that keeps the app consistent with the call handler. Content lives in `src/content/`, separate from the UI, so it can be reviewed on its own.
+
+## 8. Metronome at 110 beats a minute, shown three ways
+**Decision:** The beat runs at 110 a minute and is shown as a pulsing circle, a click and a vibration, each of which can be switched off except the visual pulse.
+**Why:** The guidelines give a range of 100 to 120 compressions a minute, and 110 is the middle. Using three signals means the beat still works if the user can't hear the click (for example over the speakerphone) or isn't touching the phone.
+
+## 9. Drift-corrected timing instead of setInterval
+**Decision:** Each beat is scheduled relative to the start time (`src/lib/metronome-timing.ts`), not with a repeating `setInterval`.
+**Why:** JavaScript timers always fire slightly late. With `setInterval` the delays add up, so the rate slowly falls below target. Scheduling each beat from the start time cancels out the error. The maths is in plain functions so it can be unit tested.
+
+## 10. Keep the screen awake on the CPR guide
+**Decision:** The CPR screen uses `useKeepAwake()`.
+**Why:** The user's hands are on the patient's chest, so they can't tap to wake the screen. If it locked, they would lose the beat and the steps.
