@@ -43,7 +43,7 @@ src/
     _layout.tsx   Stack navigator wrapping every screen
     index.tsx     Home screen
     guides/       First-aid guide screens
-  components/     Reusable UI pieces (e.g. the call button)
+  components/     Reusable UI pieces (e.g. the call button, diagrams)
   config/         App configuration (which number to dial)
   constants/      Design tokens: colours, spacing, text sizes
   content/        First-aid guide text and sources, kept separate from UI
@@ -61,7 +61,8 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 
 - [x] Milestone 1: home screen, call button with safe test mode, placeholder CPR screen
 - [x] Milestone 2: CPR guide with compression metronome (visual pulse, click, vibration), keep-screen-awake
-- [ ] Illustrations or animations of hand position for the CPR guide
+- [x] Diagrams for the CPR steps
+- [ ] Animated diagrams, and professional illustrations
 - [ ] Milestone 3: recovery position, choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [ ] Tests and continuous integration

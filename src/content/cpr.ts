@@ -7,7 +7,8 @@ import type { GuideStep, Source } from '@/content/types';
  * - Every instruction comes from the sources below. Nothing is invented.
  * - Hands-only CPR is shown because call handlers give compression-only
  *   instructions unless the caller says they are trained in rescue breaths.
- * - Wording is short and plain, because it is read under stress.
+ * - Diagrams carry the instruction; captions stay short so they can be read
+ *   at a glance, and so screen readers have something to read out.
  *
  * Content is kept separate from the screen so it can be reviewed, and later
  * updated, without touching any UI code.
@@ -16,37 +17,39 @@ import type { GuideStep, Source } from '@/content/types';
 /** Resuscitation Council UK: 100 to 120 compressions a minute. We use the middle. */
 export const COMPRESSIONS_PER_MINUTE = 110;
 
+/** Shown above the beat, because it applies to every step. */
+export const CPR_CALL_REMINDER =
+  'Put your phone on speaker. Follow the call handler first: their instructions come before this guide.';
+
 export const CPR_STEPS: GuideStep[] = [
   {
-    instruction: 'Put your phone on speaker and keep it next to you.',
-    detail: 'Follow what the call handler tells you. Their instructions come first.',
+    instruction: 'Heel of one hand on the lower half of the breastbone.',
+    diagram: 'handPosition',
   },
   {
-    instruction: 'Kneel next to the person.',
-    detail: "If they're on a bed, don't move them to the floor. Push harder instead.",
+    instruction: 'Other hand on top. Lock your fingers together.',
   },
   {
-    instruction: 'Put the heel of one hand on the lower half of the breastbone, in the centre of the chest.',
+    instruction: 'Kneel next to them. Shoulders over their chest, arms straight.',
+    detail: "On a bed? Don't move them to the floor. Push harder instead.",
+    diagram: 'armsStraight',
   },
   {
-    instruction: 'Put your other hand on top and lock your fingers together.',
+    instruction: 'Push down 5 to 6 cm, then let the chest come all the way back up.',
+    diagram: 'pushDepth',
   },
   {
-    instruction: 'Keep your arms straight, with your shoulders over their chest.',
+    instruction: 'Push to the beat. Keep pauses as short as possible.',
+    detail: 'If someone else can help, swap every 1 to 2 minutes.',
   },
   {
-    instruction: 'Push straight down 5 to 6 cm, then let the chest come all the way back up.',
-  },
-  {
-    instruction: 'Push to the beat below. Keep going with as few pauses as possible.',
-    detail: 'If someone else can help, swap every 1 to 2 minutes, keeping pauses short.',
-  },
-  {
-    instruction: 'If someone brings a defibrillator (AED), switch it on and follow its instructions.',
+    instruction: 'Defibrillator (AED) arrives? Switch it on and follow its instructions.',
     detail: 'Anyone can use one. No training is needed.',
+    diagram: 'defibrillator',
   },
   {
-    instruction: 'Keep going until help takes over, the person starts breathing normally, or the defibrillator tells you to stop.',
+    instruction:
+      'Keep going until help takes over, they start breathing normally, or the defibrillator tells you to stop.',
   },
 ];
 
