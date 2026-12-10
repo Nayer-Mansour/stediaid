@@ -10,7 +10,7 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
 
 - **It defers to the call handler.** The app doesn't diagnose anything. The user opens the guide that matches what the call handler tells them to do.
 - **It's designed for hands-free use.** Large touch targets, minimal reading, and (planned) audio and haptic cues such as a CPR compression metronome.
-- **It helps the caller communicate.** (Planned) a location panel to read out and a card of the questions the call handler will ask.
+- **It helps the caller communicate.** A location panel shows the address to read out, with a one-line reminder of what else the call handler will ask.
 - **Its guidance is UK-specific and cited.** All instructions will come from Resuscitation Council UK and NHS guidance.
 
 ## Tech stack
@@ -41,7 +41,7 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
 npm test
 ```
 
-Unit tests cover the two safety-critical pieces of logic, the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift), plus checks that every guide has sources and only links to guides that exist. Tests live next to the code they test, in `__tests__` folders. GitHub Actions runs the type check and tests on every push (`.github/workflows/checks.yml`).
+Unit tests cover the two safety-critical pieces of logic, the test-mode dial rules (development builds must never dial an emergency number) and the metronome timing (the beat must not drift), plus checks that every guide has sources and only links to guides that exist, and the formatting of addresses and coordinates for the location panel. Tests live next to the code they test, in `__tests__` folders. GitHub Actions runs the type check and tests on every push (`.github/workflows/checks.yml`).
 
 ## Project structure
 
@@ -76,7 +76,7 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [ ] Test the metronome's click and vibration during a live call on speakerphone
 - [x] Milestone 3: choking, severe bleeding and recovery position guides
 - [ ] Illustrations for choking and bleeding
-- [ ] Milestone 4: location panel and "what they'll ask you" card
+- [x] Milestone 4: location panel to read out to the call handler
 - [x] Unit tests for the dial rules and metronome timing
 - [x] Run the type check and tests automatically on GitHub (continuous integration)
 
@@ -97,4 +97,5 @@ All first-aid content is taken from UK guidance and cited in the app:
 - [St John Ambulance: Choking](https://www.sja.org.uk/first-aid-advice/choking/)
 - [St John Ambulance: Severe bleeding](https://www.sja.org.uk/first-aid-advice/severe-bleeding/)
 - [St John Ambulance: Life-threatening bleed](https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/)
+- [London Ambulance Service: What happens when you call 999](https://www.londonambulance.nhs.uk/calling-us/what-happens-when-you-call-999/)
 - [St John Ambulance: How to do CPR](https://www.sja.org.uk/first-aid-advice/cpr/)

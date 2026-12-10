@@ -3,14 +3,16 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CallButton } from '@/components/call-button';
+import { LocationPanel } from '@/components/location-panel';
 import { Colors, FontSize, MinTouchTarget, Spacing } from '@/constants/theme';
 import { GUIDES } from '@/content/guides';
 
 /**
  * Home screen. Priorities, top to bottom:
  * 1. Calling 999 (the most important action, so it is biggest and first).
- * 2. Guides to open while on the call.
- * 3. The disclaimer.
+ * 2. Where you are, because location is the call handler's first question.
+ * 3. Guides to open while on the call.
+ * 4. The disclaimer.
  */
 export default function HomeScreen() {
   return (
@@ -22,6 +24,8 @@ export default function HomeScreen() {
         </View>
 
         <CallButton />
+
+        <LocationPanel />
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>While you're on the call</Text>

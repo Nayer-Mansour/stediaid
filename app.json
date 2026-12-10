@@ -33,7 +33,13 @@
           "imageWidth": 76
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "StediAid shows your address so you can read it out to the 999 call handler."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
