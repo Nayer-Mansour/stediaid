@@ -38,6 +38,19 @@ export function useMetronome({ beatsPerMinute, sound, vibration, onBeat }: Metro
     setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
   }, []);
 
+  // Rewind the click as soon as it finishes, so it is ready at position 0
+  // before the next beat. Rewinding *at* the beat instead (seek, then play)
+  // made the sound late and out of step with the pulse, because seeking is
+  // asynchronous: play() ran before the rewind had finished.
+  useEffect(() => {
+    const subscription = player.addListener('playbackStatusUpdate', (status) => {
+      if (status.didJustFinish) {
+        void player.seekTo(0);
+      }
+    });
+    return () => subscription.remove();
+  }, [player]);
+
   const stop = useCallback(() => {
     if (timeoutRef.current !== null) {
       clearTimeout(timeoutRef.current);
@@ -57,8 +70,7 @@ export function useMetronome({ beatsPerMinute, sound, vibration, onBeat }: Metro
 
     const tick = () => {
       const settings = settingsRef.current;
-      if (settings.sound) {
-        void player.seekTo(0);
+      if (settings.sound && player.isLoaded) {
         player.play();
       }
       if (settings.vibration) {
