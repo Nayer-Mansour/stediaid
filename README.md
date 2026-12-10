@@ -1,56 +1,74 @@
-# Welcome to your Expo app 👋
+# StediAid
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A first-aid companion for the moments during a 999 call. StediAid starts the call through the phone's own dialler, then shows clear visual guidance (such as CPR) that the caller can follow hands-free while the call handler talks them through it.
 
-## Get started
+> **Prototype.** StediAid is a portfolio project, not a medical device, and it has not been clinically reviewed. In an emergency, always call 999 and follow the call handler's instructions.
 
-1. Install dependencies
+## How it differs from existing apps
 
+Most first-aid apps are reference guides or symptom checkers you use instead of, or before, getting help. StediAid is built for the moment *during* a 999 call:
+
+- **It defers to the call handler.** The app doesn't diagnose anything. The user opens the guide that matches what the call handler tells them to do.
+- **It's designed for hands-free use.** Large touch targets, minimal reading, and (planned) audio and haptic cues such as a CPR compression metronome.
+- **It helps the caller communicate.** (Planned) a location panel to read out and a card of the questions the call handler will ask.
+- **Its guidance is UK-specific and cited.** All instructions will come from Resuscitation Council UK and NHS guidance.
+
+## Tech stack
+
+- [Expo](https://expo.dev) (SDK 58) and React Native
+- TypeScript
+- Expo Router for file-based navigation
+
+## Running locally
+
+1. Install dependencies:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+2. Set a safe test number. Development builds never dial 999:
+   ```bash
+   cp .env.example .env.local
+   # then edit .env.local and set EXPO_PUBLIC_TEST_DIAL_NUMBER to a number you own
+   ```
+3. Start the dev server and scan the QR code with your iPhone (Expo Go):
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Project structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/            Screens. Each file is a route (Expo Router).
+    _layout.tsx   Stack navigator wrapping every screen
+    index.tsx     Home screen
+    guides/       First-aid guide screens
+  components/     Reusable UI pieces (e.g. the call button)
+  config/         App configuration (which number to dial)
+  constants/      Design tokens: colours, spacing, text sizes
+  lib/            Logic that isn't UI (e.g. starting a call)
+docs/
+  decisions.md    Log of design decisions and the reasoning behind them
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Safety in development
 
-### Other setup steps
+Calling 999 without a genuine emergency ties up a line someone else may need. So the dialled number lives in one place (`src/config/emergency.ts`): release builds dial 999, development builds dial the number in `.env.local`, and emergency numbers are blocked in development. A yellow "TEST MODE" banner shows under the call button in development builds.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Roadmap
 
-## Learn more
+- [x] Milestone 1: home screen, call button with safe test mode, placeholder CPR screen
+- [ ] Milestone 2: CPR guide with animation and compression metronome, keep-screen-awake
+- [ ] Milestone 3: recovery position, choking and bleeding guides
+- [ ] Milestone 4: location panel and "what they'll ask you" card
+- [ ] Tests and continuous integration
 
-To learn more about developing your project with Expo, look at the following resources:
+## How this was built
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+StediAid is built with AI assistance (Claude). I decide the features, design and priorities, review every change, and ask for the reasoning behind each approach. The main decisions and their reasoning are recorded in [docs/decisions.md](docs/decisions.md).
 
-## Join the community
+## Sources
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+First-aid content will be taken from:
+- [Resuscitation Council UK](https://www.resus.org.uk/)
+- [NHS: first aid](https://www.nhs.uk/conditions/first-aid/)

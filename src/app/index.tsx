@@ -1,98 +1,101 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { CallButton } from '@/components/call-button';
+import { Colors, FontSize, MinTouchTarget, Spacing } from '@/constants/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
+/**
+ * Home screen. Priorities, top to bottom:
+ * 1. Calling 999 (the most important action, so it is biggest and first).
+ * 2. Guides to open while on the call.
+ * 3. The disclaimer.
+ */
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>StediAid</Text>
+          <Text style={styles.subtitle}>Call first, then follow the guide.</Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <CallButton />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>While you're on the call</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          <Link href="/guides/cpr" asChild>
+            <Pressable
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.guideRow, pressed && styles.guideRowPressed]}>
+              <Text style={styles.guideTitle}>CPR</Text>
+              <Text style={styles.guideHint}>Not breathing normally</Text>
+            </Pressable>
+          </Link>
+        </View>
+
+        <Text style={styles.disclaimer}>
+          StediAid is a prototype, not a medical device. Always follow the instructions of the 999
+          call handler.
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    backgroundColor: Colors.background,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  content: {
+    padding: Spacing.lg,
+    gap: Spacing.lg,
+  },
+  header: {
+    gap: Spacing.xs,
   },
   title: {
+    fontSize: FontSize.title,
+    fontWeight: '800',
+    color: Colors.text,
+  },
+  subtitle: {
+    fontSize: FontSize.body,
+    color: Colors.textSecondary,
+  },
+  section: {
+    gap: Spacing.sm,
+  },
+  sectionTitle: {
+    fontSize: FontSize.heading,
+    fontWeight: '700',
+    color: Colors.text,
+  },
+  guideRow: {
+    minHeight: MinTouchTarget,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
+    padding: Spacing.md,
+    justifyContent: 'center',
+    gap: Spacing.xs,
+  },
+  guideRowPressed: {
+    backgroundColor: Colors.border,
+  },
+  guideTitle: {
+    fontSize: FontSize.heading,
+    fontWeight: '700',
+    color: Colors.text,
+  },
+  guideHint: {
+    fontSize: FontSize.body,
+    color: Colors.textSecondary,
+  },
+  disclaimer: {
+    fontSize: FontSize.small,
+    color: Colors.textSecondary,
     textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
   },
 });
