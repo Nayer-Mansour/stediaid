@@ -31,7 +31,8 @@ export type DiagramId =
   | 'recoveryFinal'
   | 'bleedingPressure'
   | 'bleedingObject'
-  | 'chokingBackBlows';
+  | 'chokingBackBlows'
+  | 'chokingAbdominalThrusts';
 
 /** One numbered instruction in a guide. */
 export type GuideStep = {

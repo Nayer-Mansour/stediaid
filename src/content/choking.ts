@@ -42,6 +42,7 @@ export const CHOKING_GUIDE: Guide = {
     },
     {
       instruction: 'Make a fist. Place it between their belly button and the bottom of their chest.',
+      diagram: 'chokingAbdominalThrusts',
     },
     {
       instruction: 'Grab your fist with your other hand. Pull sharply inwards and upwards, up to 5 times.',

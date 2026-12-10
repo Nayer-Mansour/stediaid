@@ -22,4 +22,7 @@ export const DIAGRAMS: Record<DiagramId, ComponentType> = {
   bleedingPressure: createImageDiagram(require('@/assets/images/bleeding/bleeding-pressure.jpg')),
   bleedingObject: createImageDiagram(require('@/assets/images/bleeding/bleeding-object.jpg')),
   chokingBackBlows: createImageDiagram(require('@/assets/images/choking/choking-back-blows.jpg')),
+  chokingAbdominalThrusts: createImageDiagram(
+    require('@/assets/images/choking/choking-abdominal-thrusts.jpg'),
+  ),
 };
