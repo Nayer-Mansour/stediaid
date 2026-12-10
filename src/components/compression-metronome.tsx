@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Animated, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { Colors, FontSize, MinTouchTarget, Spacing } from '@/constants/theme';
 import { useMetronome } from '@/hooks/use-metronome';
@@ -17,13 +17,22 @@ export function CompressionMetronome({ beatsPerMinute }: CompressionMetronomePro
   const [sound, setSound] = useState(true);
   const [vibration, setVibration] = useState(true);
 
-  // An Animated.Value drives the pulse on the native side, so the animation
-  // stays smooth even if JavaScript is busy.
-  const [scale] = useState(() => new Animated.Value(1));
+  // Each beat sends out one ripple: a ring that grows outwards and fades.
+  // It only moves in one direction, so it reads as a single event per beat.
+  // (The old pulse jumped bigger and then shrank, which looked like two.)
+  // The Animated.Value runs on the native side, so it stays smooth even if
+  // JavaScript is busy.
+  const [ripple] = useState(() => new Animated.Value(0));
   const pulse = useCallback(() => {
-    scale.setValue(1.15);
-    Animated.timing(scale, { toValue: 1, duration: 300, useNativeDriver: true }).start();
-  }, [scale]);
+    ripple.stopAnimation();
+    ripple.setValue(0);
+    Animated.timing(ripple, {
+      toValue: 1,
+      duration: 450,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: true,
+    }).start();
+  }, [ripple]);
 
   const { isRunning, start, stop } = useMetronome({
     beatsPerMinute,
@@ -34,14 +43,29 @@ export function CompressionMetronome({ beatsPerMinute }: CompressionMetronomePro
 
   return (
     <View style={styles.container}>
-      <Animated.View
-        style={[styles.circle, isRunning && styles.circleActive, { transform: [{ scale }] }]}
+      <View
+        style={styles.beatArea}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants">
-        <Text style={[styles.circleText, isRunning && styles.circleTextActive]}>
-          {isRunning ? 'PUSH' : 'Ready'}
-        </Text>
-      </Animated.View>
+        {isRunning && (
+          <Animated.View
+            style={[
+              styles.ripple,
+              {
+                opacity: ripple.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] }),
+                transform: [
+                  { scale: ripple.interpolate({ inputRange: [0, 1], outputRange: [1, 1.35] }) },
+                ],
+              },
+            ]}
+          />
+        )}
+        <View style={[styles.circle, isRunning && styles.circleActive]}>
+          <Text style={[styles.circleText, isRunning && styles.circleTextActive]}>
+            {isRunning ? 'PUSH' : 'Ready'}
+          </Text>
+        </View>
+      </View>
 
       <Text style={styles.rate}>{beatsPerMinute} pushes a minute</Text>
 
@@ -85,6 +109,19 @@ function ToggleRow({ label, value, onValueChange }: ToggleRowProps) {
 const CIRCLE_SIZE = 180;
 
 const styles = StyleSheet.create({
+  beatArea: {
+    width: CIRCLE_SIZE * 1.4,
+    height: CIRCLE_SIZE * 1.4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ripple: {
+    position: 'absolute',
+    width: CIRCLE_SIZE,
+    height: CIRCLE_SIZE,
+    borderRadius: CIRCLE_SIZE / 2,
+    backgroundColor: Colors.emergency,
+  },
   container: {
     alignItems: 'center',
     gap: Spacing.md,

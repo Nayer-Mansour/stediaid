@@ -1,4 +1,4 @@
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -25,14 +25,17 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>While you're on the call</Text>
 
-          <Link href="/guides/cpr" asChild>
-            <Pressable
-              accessibilityRole="button"
-              style={({ pressed }) => [styles.guideRow, pressed && styles.guideRowPressed]}>
+          <Pressable
+            onPress={() => router.push('/guides/cpr')}
+            accessibilityRole="button"
+            accessibilityLabel="Open the CPR guide"
+            style={({ pressed }) => [styles.guideRow, pressed && styles.guideRowPressed]}>
+            <View style={styles.guideText}>
               <Text style={styles.guideTitle}>CPR</Text>
               <Text style={styles.guideHint}>Unresponsive and not breathing normally</Text>
-            </Pressable>
-          </Link>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
         </View>
 
         <Text style={styles.disclaimer}>
@@ -75,14 +78,26 @@ const styles = StyleSheet.create({
   },
   guideRow: {
     minHeight: MinTouchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
     backgroundColor: Colors.surface,
+    borderWidth: 2,
+    borderColor: Colors.border,
     borderRadius: 16,
     padding: Spacing.md,
-    justifyContent: 'center',
-    gap: Spacing.xs,
   },
   guideRowPressed: {
     backgroundColor: Colors.border,
+  },
+  guideText: {
+    flex: 1,
+    gap: Spacing.xs,
+  },
+  chevron: {
+    fontSize: FontSize.title,
+    fontWeight: '600',
+    color: Colors.textSecondary,
   },
   guideTitle: {
     fontSize: FontSize.heading,
