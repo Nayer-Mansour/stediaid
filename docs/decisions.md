@@ -45,3 +45,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 11. Diagrams with short captions, drawn in code
 **Decision:** CPR steps are shown as diagrams with a one-line caption underneath, instead of paragraphs of text. The diagrams are drawn as SVG in code (`src/components/diagrams/`), and guide content refers to them by name.
 **Why:** A picture of hand position is faster to follow than a description, especially under stress. The captions stay because screen readers can't read a picture, and because some steps (such as "keep going until help takes over") can't be drawn usefully. Drawing the diagrams in code keeps them sharp on every screen size, lets them use the app's colours, and avoids copying anyone else's illustrations. They are simple schematics, and could later be replaced by professional illustrations without changing the content files.
+
+## 12. An openly licensed illustration for locked hands
+**Decision:** The "lock your fingers" step uses a crop of an OpenStax textbook illustration (CC BY 3.0), credited in the app and README. The full illustration is not used.
+**Why:** Drawing interlocked hands clearly as simple shapes didn't work. The textbook drawing shows the hands well. The full image is an anatomical cross-section (heart, spine, numbered vertebrae), which explains *why* compressions work but would be confusing and possibly distressing during an emergency, so only the hands are shown. The licence requires credit, a licence link and a note of changes, so the crop is stated.

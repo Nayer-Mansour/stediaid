@@ -4,11 +4,26 @@ export type Source = {
   url: string;
 };
 
+/** Credit for an openly licensed image, as its licence requires. */
+export type ImageCredit = {
+  /** What the image shows in the app, e.g. "Locked hands illustration". */
+  usedFor: string;
+  /** Original title and author. */
+  original: string;
+  /** Link to the original file. */
+  url: string;
+  licence: string;
+  licenceUrl: string;
+  /** How we changed it (the licence asks us to say), if at all. */
+  changes?: string;
+};
+
 /** Names of the diagrams a guide step can show. See src/components/diagrams. */
 export type DiagramId =
   | 'armsStraight'
   | 'defibrillator'
   | 'handPosition'
+  | 'lockedHands'
   | 'pushDepth';
 
 /** One numbered instruction in a guide. */

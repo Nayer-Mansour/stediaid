@@ -1,10 +1,19 @@
 import { Linking, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, FontSize, Spacing } from '@/constants/theme';
-import type { Source } from '@/content/types';
+import type { ImageCredit, Source } from '@/content/types';
 
-/** Lists where a guide's instructions come from, as tappable links. */
-export function SourceList({ sources }: { sources: Source[] }) {
+type SourceListProps = {
+  sources: Source[];
+  imageCredits?: ImageCredit[];
+};
+
+function openLink(url: string) {
+  Linking.openURL(url).catch(() => {});
+}
+
+/** Lists where a guide's instructions and images come from, as tappable links. */
+export function SourceList({ sources, imageCredits = [] }: SourceListProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Sources</Text>
@@ -13,10 +22,26 @@ export function SourceList({ sources }: { sources: Source[] }) {
           key={source.url}
           style={styles.link}
           accessibilityRole="link"
-          onPress={() => {
-            Linking.openURL(source.url).catch(() => {});
-          }}>
+          onPress={() => openLink(source.url)}>
           {source.title}
+        </Text>
+      ))}
+
+      {imageCredits.length > 0 && <Text style={styles.heading}>Image credits</Text>}
+      {imageCredits.map((credit) => (
+        <Text key={credit.url} style={styles.credit}>
+          {credit.usedFor}: adapted from{' '}
+          <Text style={styles.link} accessibilityRole="link" onPress={() => openLink(credit.url)}>
+            {credit.original}
+          </Text>
+          , licensed under{' '}
+          <Text
+            style={styles.link}
+            accessibilityRole="link"
+            onPress={() => openLink(credit.licenceUrl)}>
+            {credit.licence}
+          </Text>
+          .{credit.changes ? ` ${credit.changes}` : ''}
         </Text>
       ))}
     </View>
@@ -37,5 +62,9 @@ const styles = StyleSheet.create({
     fontSize: FontSize.small,
     color: Colors.text,
     textDecorationLine: 'underline',
+  },
+  credit: {
+    fontSize: FontSize.small,
+    color: Colors.textSecondary,
   },
 });

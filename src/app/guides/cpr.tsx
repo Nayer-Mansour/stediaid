@@ -9,6 +9,7 @@ import { Colors, FontSize, Spacing } from '@/constants/theme';
 import {
   COMPRESSIONS_PER_MINUTE,
   CPR_CALL_REMINDER,
+  CPR_IMAGE_CREDITS,
   CPR_SOURCES,
   CPR_STEPS,
 } from '@/content/cpr';
@@ -34,7 +35,7 @@ export default function CprGuideScreen() {
       <Text style={styles.heading}>How to do it</Text>
       <GuideSteps steps={CPR_STEPS} />
 
-      <SourceList sources={CPR_SOURCES} />
+      <SourceList sources={CPR_SOURCES} imageCredits={CPR_IMAGE_CREDITS} />
     </ScrollView>
   );
 }

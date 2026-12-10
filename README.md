@@ -67,6 +67,10 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [ ] Tests and continuous integration
 
+## Image credits
+
+- Locked hands illustration in the CPR guide: adapted from ["2002 CPR Technique"](https://commons.wikimedia.org/wiki/File:2002_CPR_Technique.jpg), OpenStax College, Anatomy & Physiology, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Cropped to show the hands only.
+
 ## How this was built
 
 StediAid is built with AI assistance (Claude). I decide the features, design and priorities, review every change, and ask for the reasoning behind each approach. The main decisions and their reasoning are recorded in [docs/decisions.md](docs/decisions.md).

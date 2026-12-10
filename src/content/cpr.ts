@@ -1,4 +1,4 @@
-import type { GuideStep, Source } from '@/content/types';
+import type { GuideStep, ImageCredit, Source } from '@/content/types';
 
 /**
  * Hands-only CPR for adults.
@@ -28,6 +28,7 @@ export const CPR_STEPS: GuideStep[] = [
   },
   {
     instruction: 'Other hand on top. Lock your fingers together.',
+    diagram: 'lockedHands',
   },
   {
     instruction: 'Kneel next to them. Shoulders over their chest, arms straight.',
@@ -61,5 +62,16 @@ export const CPR_SOURCES: Source[] = [
   {
     title: 'St John Ambulance: How to do CPR',
     url: 'https://www.sja.org.uk/first-aid-advice/cpr/',
+  },
+];
+
+export const CPR_IMAGE_CREDITS: ImageCredit[] = [
+  {
+    usedFor: 'Locked hands illustration',
+    original: '"2002 CPR Technique", OpenStax College, Anatomy & Physiology',
+    url: 'https://commons.wikimedia.org/wiki/File:2002_CPR_Technique.jpg',
+    licence: 'CC BY 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    changes: 'Cropped to show the hands only.',
   },
 ];
