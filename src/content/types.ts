@@ -4,17 +4,17 @@ export type Source = {
   url: string;
 };
 
-/** Credit for an openly licensed image, as its licence requires. */
+/** Where an image came from. Licensed images must give url and licence. */
 export type ImageCredit = {
   /** What the image shows in the app, e.g. "Locked hands illustration". */
   usedFor: string;
-  /** Original title and author. */
-  original: string;
-  /** Link to the original file. */
-  url: string;
-  licence: string;
-  licenceUrl: string;
-  /** How we changed it (the licence asks us to say), if at all. */
+  /** Where it came from, e.g. the original title and author. */
+  origin: string;
+  /** Link to the original file, if there is one. */
+  url?: string;
+  licence?: string;
+  licenceUrl?: string;
+  /** How we changed it (CC licences ask us to say), if at all. */
   changes?: string;
 };
 

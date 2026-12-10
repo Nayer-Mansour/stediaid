@@ -29,19 +29,28 @@ export function SourceList({ sources, imageCredits = [] }: SourceListProps) {
 
       {imageCredits.length > 0 && <Text style={styles.heading}>Image credits</Text>}
       {imageCredits.map((credit) => (
-        <Text key={credit.url} style={styles.credit}>
-          {credit.usedFor}: adapted from{' '}
-          <Text style={styles.link} accessibilityRole="link" onPress={() => openLink(credit.url)}>
-            {credit.original}
-          </Text>
-          , licensed under{' '}
-          <Text
-            style={styles.link}
-            accessibilityRole="link"
-            onPress={() => openLink(credit.licenceUrl)}>
-            {credit.licence}
-          </Text>
-          .{credit.changes ? ` ${credit.changes}` : ''}
+        <Text key={credit.usedFor} style={styles.credit}>
+          {credit.usedFor}:{' '}
+          {credit.url ? (
+            <Text style={styles.link} accessibilityRole="link" onPress={() => openLink(credit.url!)}>
+              {credit.origin}
+            </Text>
+          ) : (
+            credit.origin
+          )}
+          {credit.licence && credit.licenceUrl && (
+            <>
+              , licensed under{' '}
+              <Text
+                style={styles.link}
+                accessibilityRole="link"
+                onPress={() => openLink(credit.licenceUrl!)}>
+                {credit.licence}
+              </Text>
+              .
+            </>
+          )}
+          {credit.changes ? ` ${credit.changes}` : ''}
         </Text>
       ))}
     </View>

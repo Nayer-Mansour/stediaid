@@ -49,6 +49,8 @@ src/
   content/        First-aid guide text and sources, kept separate from UI
   hooks/          Reusable React logic (e.g. the metronome)
   lib/            Logic that isn't UI (e.g. starting a call, metronome timing)
+assets/images/    Images bundled into the app (resized)
+design/           Full-size originals of the illustrations (not bundled)
 docs/
   decisions.md    Log of design decisions and the reasoning behind them
 ```
@@ -61,14 +63,16 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 
 - [x] Milestone 1: home screen, call button with safe test mode, placeholder CPR screen
 - [x] Milestone 2: CPR guide with compression metronome (visual pulse, click, vibration), keep-screen-awake
-- [x] Diagrams for the CPR steps
-- [ ] Animated diagrams, and professional illustrations
+- [x] Illustrations for the CPR steps
+- [ ] One consistent style for all CPR illustrations
+- [ ] Animated illustrations
 - [ ] Milestone 3: recovery position, choking and bleeding guides
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [ ] Tests and continuous integration
 
 ## Image credits
 
+- Hand position, body position, push and release, and defibrillator illustrations: generated with Google Gemini using the prompts in [docs/illustration-prompts.md](docs/illustration-prompts.md), then checked against Resuscitation Council UK guidance.
 - Locked hands illustration in the CPR guide: adapted from ["2002 CPR Technique"](https://commons.wikimedia.org/wiki/File:2002_CPR_Technique.jpg), OpenStax College, Anatomy & Physiology, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Cropped to show the hands only.
 
 ## How this was built
