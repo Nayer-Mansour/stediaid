@@ -67,15 +67,7 @@ export const CPR_SOURCES: Source[] = [
 
 export const CPR_IMAGE_CREDITS: ImageCredit[] = [
   {
-    usedFor: 'Hand position, body position, push and release, and defibrillator illustrations',
+    usedFor: 'All illustrations',
     origin: 'Generated with Google Gemini, then checked against Resuscitation Council UK guidance.',
-  },
-  {
-    usedFor: 'Locked hands illustration',
-    origin: '"2002 CPR Technique", OpenStax College, Anatomy & Physiology',
-    url: 'https://commons.wikimedia.org/wiki/File:2002_CPR_Technique.jpg',
-    licence: 'CC BY 3.0',
-    licenceUrl: 'https://creativecommons.org/licenses/by/3.0/',
-    changes: 'Cropped to show the hands only.',
   },
 ];
