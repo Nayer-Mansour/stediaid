@@ -37,7 +37,7 @@ export type GuideStep = {
 };
 
 /** Every guide in the app. Used in links between guides and in the URL. */
-export type GuideId = 'cpr' | 'recovery-position';
+export type GuideId = 'cpr' | 'choking' | 'recovery-position';
 
 /** An important warning shown at the top of a guide, optionally linking to another guide. */
 export type GuideAlert = {

@@ -136,3 +136,32 @@ Checklist:
 - [ ] Face is not pressed into the floor.
 
 Save as `recovery-arm-out.png`, `recovery-hand-knee.png`, `recovery-roll.png` and `recovery-final.png` in `assets/images/recovery/` (any format is fine).
+
+---
+
+# Choking illustrations
+
+Same style prompt as above. Both show an adult standing up, choking, with a rescuer.
+
+## Image 10: back blows
+
+```
+Image 10, same style, side view: An adult stands leaning forwards at the waist. A rescuer stands slightly behind and to the side of them, supporting the person's chest with one hand. With the heel of their other hand, the rescuer strikes firmly between the person's shoulder blades. Highlight the rescuer's striking hand and the spot between the shoulder blades in red. Add short motion lines to show the blow.
+```
+
+Checklist:
+- [ ] The person is **leaning forwards**, supported at the chest.
+- [ ] The blow lands **between the shoulder blades**, with the **heel** of the hand.
+
+## Image 11: abdominal thrusts
+
+```
+Image 11, same style, side view: A rescuer stands directly behind an adult who is choking, with both arms around the person's waist. The rescuer's fist is placed between the person's belly button and the bottom of their breastbone, held by the rescuer's other hand. A curved red arrow shows the fist being pulled sharply inwards and upwards. Highlight the fist in red.
+```
+
+Checklist:
+- [ ] The rescuer stands **behind** the person.
+- [ ] The fist is **between the belly button and the bottom of the chest**, not on the ribs.
+- [ ] The arrow points **inwards and upwards**.
+
+Save as `choking-back-blows.png` and `choking-abdominal-thrusts.png` in `assets/images/choking/`.

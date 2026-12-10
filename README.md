@@ -74,7 +74,7 @@ Calling 999 without a genuine emergency ties up a line someone else may need. So
 - [x] Illustrations for the CPR steps
 - [ ] Animated illustrations
 - [ ] Test the metronome's click and vibration during a live call on speakerphone
-- [ ] Milestone 3: recovery position (text done, illustrations to come), choking and bleeding guides
+- [ ] Milestone 3: recovery position and choking (text done, illustrations to come), bleeding
 - [ ] Milestone 4: location panel and "what they'll ask you" card
 - [x] Unit tests for the dial rules and metronome timing
 - [x] Run the type check and tests automatically on GitHub (continuous integration)
@@ -93,4 +93,5 @@ All first-aid content is taken from UK guidance and cited in the app:
 - [Resuscitation Council UK: Adult basic life support guidelines (2025)](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines)
 - [Resuscitation Council UK: First aid guidelines (2025)](https://www.resus.org.uk/library/2025-resuscitation-guidelines/first-aid-guidelines)
 - [St John Ambulance: The recovery position](https://www.sja.org.uk/first-aid-advice/recovery-position/)
+- [St John Ambulance: Choking](https://www.sja.org.uk/first-aid-advice/choking/)
 - [St John Ambulance: How to do CPR](https://www.sja.org.uk/first-aid-advice/cpr/)

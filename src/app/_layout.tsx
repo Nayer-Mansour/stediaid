@@ -12,7 +12,9 @@ export default function RootLayout() {
     <>
       <StatusBar style="dark" />
       <Stack screenOptions={{ contentStyle: { backgroundColor: Colors.background } }}>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        {/* The title is hidden on the home screen, but iOS uses it as the
+            label on the back button of the next screen. */}
+        <Stack.Screen name="index" options={{ headerShown: false, title: 'Home' }} />
         {/* Each guide sets its own title from its content. */}
         <Stack.Screen name="guides/[guideId]" />
       </Stack>

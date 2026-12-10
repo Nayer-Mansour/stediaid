@@ -73,3 +73,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 18. Recovery position guide leads with when *not* to use it
 **Decision:** The recovery position guide opens with two warnings: use CPR instead if the person isn't breathing normally (with a button straight to the CPR guide), and don't move someone who may be injured unless the call handler says to. The steps follow St John Ambulance, and the warnings follow Resuscitation Council UK's 2025 first aid guidelines.
 **Why:** The biggest risk with this guide is using it on the wrong person. Someone gasping rather than breathing normally needs CPR, and the 2025 guidelines say not to move a person into the recovery position after trauma. Putting these first, in red, makes them hard to miss.
+
+## 19. Choking guide follows the guidelines' escalation
+**Decision:** The adult choking guide follows the Resuscitation Council UK 2025 order (cough, then up to 5 back blows, then up to 5 abdominal thrusts, then alternate), using St John Ambulance's technique for each. It warns not to start back blows while coughing still works, links to CPR if the person becomes unresponsive, says not to sweep fingers inside the mouth, and ends by saying the person still needs checking after abdominal thrusts.
+**Why:** Each of these comes straight from the guidelines. The two alerts capture the decisions that change what to do. The after-care step is there because abdominal thrusts can cause injuries that aren't obvious, which a relieved bystander might not think about once the choking stops.
