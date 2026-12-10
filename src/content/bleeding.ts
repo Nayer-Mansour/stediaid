@@ -33,6 +33,7 @@ export const BLEEDING_GUIDE: Guide = {
     {
       instruction: 'Press firmly on the wound with a clean cloth or dressing.',
       detail: 'No dressing? Use any clean material, such as a towel or clothing. Use your hand if there is nothing else.',
+      diagram: 'bleedingPressure',
     },
     {
       instruction: 'Keep pressing firmly. Pressure is what slows the bleeding.',
@@ -40,6 +41,7 @@ export const BLEEDING_GUIDE: Guide = {
     {
       instruction: "Something stuck in the wound? Don't pull it out. Press on either side of it instead.",
       detail: 'It may be helping to plug the wound.',
+      diagram: 'bleedingObject',
     },
     {
       instruction: 'Once the bleeding is under control, tie a bandage firmly over the dressing.',
@@ -68,5 +70,10 @@ export const BLEEDING_GUIDE: Guide = {
       url: 'https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/',
     },
   ],
-  imageCredits: [],
+  imageCredits: [
+    {
+      usedFor: 'All illustrations',
+      origin: 'Generated with Google Gemini, then checked against St John Ambulance guidance.',
+    },
+  ],
 };

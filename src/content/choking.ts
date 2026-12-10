@@ -35,6 +35,7 @@ export const CHOKING_GUIDE: Guide = {
     {
       instruction: 'With the heel of your other hand, give up to 5 sharp blows between their shoulder blades.',
       detail: 'Check their mouth after each one.',
+      diagram: 'chokingBackBlows',
     },
     {
       instruction: 'Still choking? Stand behind them and put your arms around their waist.',
@@ -64,5 +65,10 @@ export const CHOKING_GUIDE: Guide = {
       url: 'https://www.sja.org.uk/first-aid-advice/choking/',
     },
   ],
-  imageCredits: [],
+  imageCredits: [
+    {
+      usedFor: 'All illustrations',
+      origin: 'Generated with Google Gemini, then checked against St John Ambulance guidance.',
+    },
+  ],
 };

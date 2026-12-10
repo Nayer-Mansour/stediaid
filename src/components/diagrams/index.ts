@@ -19,4 +19,7 @@ export const DIAGRAMS: Record<DiagramId, ComponentType> = {
   recoveryHandKnee: createImageDiagram(require('@/assets/images/recovery/recovery-hand-knee.jpg')),
   recoveryRoll: createImageDiagram(require('@/assets/images/recovery/recovery-roll.jpg')),
   recoveryFinal: createImageDiagram(require('@/assets/images/recovery/recovery-final.jpg')),
+  bleedingPressure: createImageDiagram(require('@/assets/images/bleeding/bleeding-pressure.jpg')),
+  bleedingObject: createImageDiagram(require('@/assets/images/bleeding/bleeding-object.jpg')),
+  chokingBackBlows: createImageDiagram(require('@/assets/images/choking/choking-back-blows.jpg')),
 };
