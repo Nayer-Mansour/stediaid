@@ -3,7 +3,7 @@
 A first-aid companion for the moments during a 999 call. StediAid starts the call through the phone's own dialler, then shows clear visual guidance (such as CPR) that the caller can follow hands-free while the call handler talks them through it.
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" width="19%" alt="Home screen with the Call 999 button and location panel">
+  <img src="docs/screenshots/home.jpg" width="20.4%" alt="Home screen with the Call 999 button and location panel">
   <img src="docs/screenshots/guides.jpg" width="19%" alt="List of first-aid guides">
   <img src="docs/screenshots/cpr.jpg" width="19%" alt="CPR guide with illustrated steps">
   <img src="docs/screenshots/bleeding.jpg" width="19%" alt="Severe bleeding guide with warnings">
