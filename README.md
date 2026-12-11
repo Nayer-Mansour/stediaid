@@ -2,6 +2,14 @@
 
 A first-aid companion for the moments during a 999 call. StediAid starts the call through the phone's own dialler, then shows clear visual guidance (such as CPR) that the caller can follow hands-free while the call handler talks them through it.
 
+<p align="center">
+  <img src="docs/screenshots/home.jpg" width="19%" alt="Home screen with the Call 999 button and location panel">
+  <img src="docs/screenshots/guides.jpg" width="19%" alt="List of first-aid guides">
+  <img src="docs/screenshots/cpr.jpg" width="19%" alt="CPR guide with illustrated steps">
+  <img src="docs/screenshots/bleeding.jpg" width="19%" alt="Severe bleeding guide with warnings">
+  <img src="docs/screenshots/recovery.jpg" width="19%" alt="Recovery position guide">
+</p>
+
 > **Prototype.** StediAid is a portfolio project, not a medical device, and it has not been clinically reviewed. In an emergency, always call 999 and follow the call handler's instructions.
 
 ## How it differs from existing apps
@@ -9,9 +17,9 @@ A first-aid companion for the moments during a 999 call. StediAid starts the cal
 Most first-aid apps are reference guides or symptom checkers you use instead of, or before, getting help. StediAid is built for the moment *during* a 999 call:
 
 - **It defers to the call handler.** The app doesn't diagnose anything. The user opens the guide that matches what the call handler tells them to do.
-- **It's designed for hands-free use.** Large touch targets, minimal reading, and (planned) audio and haptic cues such as a CPR compression metronome.
+- **It's designed for hands-free use.** Large touch targets, minimal reading, and a CPR compression metronome with a visual pulse, click and vibration.
 - **It helps the caller communicate.** A location panel shows the address to read out, with a one-line reminder of what else the call handler will ask.
-- **Its guidance is UK-specific and cited.** All instructions will come from Resuscitation Council UK and NHS guidance.
+- **Its guidance is UK-specific and cited.** Every instruction comes from Resuscitation Council UK and St John Ambulance guidance, and the sources are listed in the app.
 
 ## Tech stack
 
@@ -71,6 +79,8 @@ assets/images/    Images bundled into the app (resized)
 design/           Full-size originals of the illustrations (not bundled)
 docs/
   decisions.md    Log of design decisions and the reasoning behind them
+  screenshots/    Screenshots used in this README
+AGENTS.md         Instructions for AI coding assistants working on this repo
 ```
 
 ## Safety: test mode by default
