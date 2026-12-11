@@ -16,7 +16,7 @@ export async function callEmergency(): Promise<void> {
   if (phoneNumber === null) {
     Alert.alert(
       'Test mode: nothing dialled',
-      'Set EXPO_PUBLIC_TEST_DIAL_NUMBER in .env.local to a number you own, then restart the dev server.',
+      'Set EXPO_PUBLIC_TEST_DIAL_NUMBER in .env.development.local to a number you own, then restart the dev server.',
     );
     return;
   }

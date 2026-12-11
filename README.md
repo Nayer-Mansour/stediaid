@@ -27,8 +27,8 @@ Most first-aid apps are reference guides or symptom checkers you use instead of,
    ```
 2. Set a safe test number. Development builds never dial 999:
    ```bash
-   cp .env.example .env.local
-   # then edit .env.local and set EXPO_PUBLIC_TEST_DIAL_NUMBER to a number you own
+   cp .env.example .env.development.local
+   # then edit .env.development.local and set EXPO_PUBLIC_TEST_DIAL_NUMBER to a number you own
    ```
 3. Start the dev server and scan the QR code with your iPhone (Expo Go):
    ```bash
@@ -43,7 +43,7 @@ To open the app on your phone without running the dev server, publish an update 
 npx eas-cli@latest update --branch preview --environment preview --message "Describe the change"
 ```
 
-Then open the update on expo.dev, select **Preview**, and scan the QR code with a phone signed into the project's Expo account in Expo Go. Previews stay in test mode: they don't include `.env.local`, so the call button dials nothing.
+Then open the update on expo.dev, select **Preview**, and scan the QR code with a phone signed into the project's Expo account in Expo Go. Previews stay in test mode, and because the test number lives in `.env.development.local`, which Expo only loads for the dev server, a published preview dials nothing.
 
 ## Running tests
 
@@ -77,7 +77,7 @@ docs/
 
 Calling 999 without a genuine emergency ties up a line someone else may need. So the app is in **test mode unless it is explicitly built as the real release**:
 
-- In test mode, the call button dials the number in `.env.local` instead, and blocks emergency numbers (999, 112, 911, including disguised versions like `+999`). A yellow "TEST MODE" banner shows under the call button.
+- In test mode, the call button dials the number in `.env.development.local` instead, and blocks emergency numbers (999, 112, 911, including disguised versions like `+999`). A yellow "TEST MODE" banner shows under the call button.
 - Only a non-development build with `EXPO_PUBLIC_RELEASE_BUILD=true` dials 999. Shared previews (EAS Update, TestFlight) stay in test mode, so a demo copy can never call the real emergency services.
 
 The rules live in `src/config/emergency.ts` and are covered by unit tests.

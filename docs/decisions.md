@@ -11,7 +11,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 **Why:** Emergency calls must go over the mobile network so they're reliable and the caller's location is sent automatically. iOS also doesn't let apps place calls themselves or turn on speakerphone, so the user confirms the call and taps the speaker button.
 
 ## 3. Development builds never dial 999
-**Decision:** The dialled number lives in `src/config/emergency.ts`. Release builds dial 999. Development builds dial a number from `.env.local` and block emergency numbers.
+**Decision:** The dialled number lives in `src/config/emergency.ts`. Release builds dial 999. Development builds dial a number from `.env.development.local` and block emergency numbers.
 **Why:** Testing the call button would otherwise risk real calls to emergency services. Keeping the number in one place makes the rule easy to check, and the yellow banner makes test mode visible.
 
 ## 4. React Native with Expo and TypeScript
@@ -104,4 +104,8 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 
 ## 26. EAS Update for previews, with only the permissions the app needs
 **Decision:** Previews are published with EAS Update to a `preview` branch, using the `preview` environment, and opened in Expo Go. While setting it up, the app config was trimmed: the microphone permission and background audio that `expo-audio` adds by default are switched off, and a duplicated list of Android permissions that the setup tool had written into `app.json` was removed.
-**Why:** EAS Update lets the app be shown on a phone without the Mac running the dev server. Previews stay in test mode (decision 25), and because they don't include `.env.local`, the call button dials nothing, which is what a demo on someone else's hands should do. The app only plays a short click while it's open, so it has no reason to ask for the microphone or to run audio in the background. Asking for permissions an app doesn't use is a privacy red flag and a common reason for App Store rejection.
+**Why:** EAS Update lets the app be shown on a phone without the Mac running the dev server. Previews stay in test mode (decision 25). The app only plays a short click while it's open, so it has no reason to ask for the microphone or to run audio in the background. Asking for permissions an app doesn't use is a privacy red flag and a common reason for App Store rejection.
+
+## 27. Test number moved to `.env.development.local`
+**Decision:** The personal test number now lives in `.env.development.local` instead of `.env.local`.
+**Why:** The first published preview showed "TEST MODE: dials" followed by the developer's own number. Expo loads `.env.local` for every kind of bundle, including published updates, so the number was bundled into the preview and uploaded to Expo's servers. The assumption that previews leave it out was wrong. Expo only loads `.env.development.local` when running the dev server, so local testing still dials the test number, but published previews contain no number and dial nothing. Test mode itself was never affected: the preview could not dial 999.

@@ -4,7 +4,7 @@
  * SAFETY RULE: the app is in TEST MODE unless it is explicitly built as the
  * real release. Test mode never dials an emergency number.
  * - Test mode dials EXPO_PUBLIC_TEST_DIAL_NUMBER, which you set in a
- *   .env.local file (see .env.example). If it is missing, or set to an
+ *   .env.development.local file (see .env.example). If it is missing, or set to an
  *   emergency number by mistake, nothing is dialled.
  * - Only a non-development build with EXPO_PUBLIC_RELEASE_BUILD=true dials 999.
  *
