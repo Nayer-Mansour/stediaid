@@ -124,3 +124,7 @@ All first-aid content is taken from UK guidance and cited in the app:
 - [St John Ambulance: Life-threatening bleed](https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/)
 - [London Ambulance Service: What happens when you call 999](https://www.londonambulance.nhs.uk/calling-us/what-happens-when-you-call-999/)
 - [St John Ambulance: How to do CPR](https://www.sja.org.uk/first-aid-advice/cpr/)
+
+## Licence
+
+Copyright (c) 2026 Nayer Mansour. StediAid is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0): you're welcome to read, learn from and use the code for noncommercial purposes, but commercial use needs my permission. See [LICENSE](LICENSE). Versions up to and including commit `2463ee7` were released under the MIT License.

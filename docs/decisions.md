@@ -109,3 +109,7 @@ A short record of the main decisions in StediAid and why they were made. Newest 
 ## 27. Test number moved to `.env.development.local`
 **Decision:** The personal test number now lives in `.env.development.local` instead of `.env.local`.
 **Why:** The first published preview showed "TEST MODE: dials" followed by the developer's own number. Expo loads `.env.local` for every kind of bundle, including published updates, so the number was bundled into the preview and uploaded to Expo's servers. The assumption that previews leave it out was wrong. Expo only loads `.env.development.local` when running the dev server, so local testing still dials the test number, but published previews contain no number and dial nothing. Test mode itself was never affected: the preview could not dial 999.
+
+## 28. PolyForm Noncommercial licence instead of MIT
+**Decision:** From this version on, StediAid is licensed under the PolyForm Noncommercial License 1.0.0 instead of MIT. Earlier versions, up to commit `2463ee7`, remain under MIT, because an MIT grant can't be withdrawn for copies already published.
+**Why:** The project may become a startup. MIT would let anyone build a commercial product from the code. PolyForm Noncommercial keeps the code public, so recruiters and other developers can still read it and learn from it, while commercial use needs permission. The change was made before the repository was shared publicly, so in practice nobody had the MIT version.
